@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Battle 2026: Сделай правильный выбор</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #D4AF37; --dark: #121212; --card-bg: #1E1E1E; }
+        body { font-family: 'Montserrat', sans-serif; margin: 0; background: var(--dark); color: #fff; scroll-behavior: smooth; }
+        h1, h2 { font-family: 'Playfair Display', serif; }
+       .hero { height: 90vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1500&q=80'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; border-bottom: 5px solid var(--gold); }
+       .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); color: var(--gold); margin: 0; }
+       .hero p { font-size: 1.4rem; max-width: 800px; margin: 20px 0; font-weight: 300; }
+       .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+       .calc-section { background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%); border-radius: 40px; padding: 50px; margin: 40px 0; border: 1px solid var(--gold); box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+       .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        select,.btn { width: 100%; padding: 18px; border-radius: 15px; border: 1px solid var(--gold); background: #121212; color: #fff; font-size: 1.1rem; margin-bottom: 25px; outline: none; }
+       .price-display { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; color: var(--gold); margin: 10px 0; }
+       .chart-box { background: #fff; padding: 25px; border-radius: 25px; height: 350px; }
+       .dest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-top: 50px; }
+       .dest-card { background: var(--card-bg); border-radius: 30px; overflow: hidden; transition: 0.4s; border: 1px solid #333; }
+       .dest-card:hover { transform: translateY(-15px); border-color: var(--gold); }
+       .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; }
+       .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+       .card-info { padding: 30px; }
+       .card-info h3 { color: var(--gold); font-size: 1.8rem; margin: 0 0 15px 0; }
+       .fact-tag { display: inline-block; background: rgba(212,175,55,0.1); color: var(--gold); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 15px; border: 1px solid var(--gold); }
+        @media (max-width: 900px) {.calc-grid { grid-template-columns: 1fr; }.hero { height: 70vh; } }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>Один вечер или <br>Целое приключение?</h1>
+    <p>Почему камерная свадьба за рубежом — это лучшая инвестиция в вашу общую память.</p>
+    <a href="#calc" style="background: var(--gold); color: #000; text-decoration: none; padding: 15px 40px; border-radius: 50px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Сравнить бюджеты</a>
+</div>
+
+<div class="container">
+    <div id="calc" class="calc-section">
+        <div class="calc-grid">
+            <div>
+                <h2>🧮 Семейный Калькулятор</h2>
+                <p style="color: #aaa; margin-bottom: 30px;">Просто выбери количество гостей и нажми на страну. Все суммы включают перелет, отель 5*, ужин и церемонию.</p>
+                
+                <label>Количество гостей:</label>
+                <select id="guests" onchange="update()">
+                    <option value="2">Только вы двое</option>
+                    <option value="4">Мы + Родители (4 чел)</option>
+                    <option value="8" selected>Близкий круг (8 чел)</option>
+                </select>
+
+                <label>Направление мечты:</label>
+                <select id="dest" onchange="update()">
+                    <option value="egypt">Египет (Самый выгодный из Сочи)</option>
+                    <option value="armenia">Армения (Горы и колорит)</option>
+                    <option value="georgia">Грузия (Стиль и вино)</option>
+                    <option value="turkey">Турция (Комфорт All Inclusive)</option>
+                    <option value="vietnam">Вьетнам (Тропическая экзотика)</option>
+                    <option value="srilanka">Шри-Ланка (Океан и джунгли)</option>
+                </select>
+
+                <div class="price-display" id="res">360 000 руб.</div>
+                <p style="color: #888; font-size: 0.9rem;">В Ростове за 1 млн руб. — просто банкет на 50 чел.</p>
+            </div>
+            <div class="chart-box">
+                <canvas id="myChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <h2 style="font-size: 2.5rem; text-align: center; margin: 80px 0 40px;">🌍 Ваши варианты на 2026 год</h2>
+    
+    <div class="dest-grid">
+        <div class="dest-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/By4d2XdTtYE" allowfullscreen></iframe>
+            </div>
+            <div class="card-info">
+                <span class="fact-tag">ХИТ: Грузия</span>
+                <h3>Магия Казбека</h3>
+                <p>Церемония в горах на высоте 2000 метров. Прямой рейс из Сочи всего 1 час. Никакой бюрократии — только вино и горы.</p>
+            </div>
+        </div>
+
+        <div class="dest-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/Pf3FrPrzXVg" allowfullscreen></iframe>
+            </div>
+            <div class="card-info">
+                <span class="fact-tag">ЭКЗОТИКА: Вьетнам</span>
+                <h3>Закат у Океана</h3>
+                <p>Самые доступные цены на декор. Пакеты «под ключ» от $290. Вылет из Сочи с удобной пересадкой.</p>
+            </div>
+        </div>
+
+        <div class="dest-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/21EuwjYYKHk" allowfullscreen></iframe>
+            </div>
+            <div class="card-info">
+                <span class="fact-tag">КОМФОРТ: Турция</span>
+                <h3>Отель 5* Luxury</h3>
+                <p>Идеально для родителей. Все заботы берет на себя отель. Прямые рейсы из Минеральных Вод ежедневно.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const data = {
+        egypt: ,
+        armenia: ,
+        georgia: ,
+        turkey: ,
+        vietnam: ,
+        srilanka: 
+    };
+
+    function update() {
+        const d = document.getElementById('dest').value;
+        const g = document.getElementById('guests').value;
+        const i = g == 2? 0 : (g == 4? 1 : 2);
+        const p = data[d][i];
+        document.getElementById('res').innerText = p.toLocaleString() + ' руб.';
+        chart.data.datasets.data = [1000000, p];
+        chart.update();
+    }
+
+    const ctx = document.getElementById('myChart').getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Ростов (50 чел)', 'Ваш выбор (8 чел)'],
+            datasets: [{
+                label: 'Бюджет (руб)',
+                data: ,
+                backgroundColor:,
+                borderRadius: 15
+            }]
+        },
+        options: { maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    });
+</script>
+</body>
+</html>
